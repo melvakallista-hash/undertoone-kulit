@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undertone Kulit & Palet Warna Cocok</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        header {
+            background-color: #4CAF50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        section {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #4CAF50;
+        }
+        .color-palette {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .color-box {
+            width: 100px;
+            height: 100px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        .quiz {
+            margin: 20px 0;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .palette-section {
+            display: none; /* Sembunyikan secara default */
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Cara Mengetahui Undertone Kulit dan Palet Warna yang Cocok</h1>
+        <p>Temukan undertone kulit Anda dan dapatkan rekomendasi palet warna, pakaian, serta makeup yang sesuai.</p>
+    </header>
+
+    <section id="cara-mengetahui">
+        <h2>Cara Mengetahui Undertone Kulit</h2>
+        <p>Undertone kulit adalah warna dasar kulit di bawah lapisan permukaan. Ada tiga jenis utama: Warm (hangat, seperti kuning), Cool (dingin, seperti biru), dan Neutral (campuran).</p>
+        <ul>
+            <li><strong>Metode Vena:</strong> Lihat vena di pergelangan tangan Anda di bawah cahaya alami. Jika vena terlihat hijau, undertone Anda Warm. Jika biru, Cool. Jika campuran, Neutral.</li>
+            <li><strong>Metode Perhiasan:</strong> Coba perhiasan emas dan perak. Jika emas terlihat lebih cocok, Warm. Jika perak, Cool.</li>
+            <li><strong>Metode Kulit Terbakar:</strong> Jika kulit Anda terbakar matahari menjadi merah, Cool. Jika coklat, Warm. Jika keduanya, Neutral.</li>
+        </ul>
+        <div class="quiz">
+            <h3>Kuis Sederhana untuk Menentukan Undertone</h3>
+            <p>Jawab pertanyaan berikut:</p>
+            <label>Apakah vena Anda terlihat hijau atau biru? <select id="vena"><option value="hijau">Hijau</option><option value="biru">Biru</option><option value="campur">Campur</option></select></label><br><br>
+            <label>Perhiasan apa yang lebih cocok? <select id="perhiasan"><option value="emas">Emas</option><option value="perak">Perak</option><option value="keduanya">Keduanya</option></select></label><br><br>
+            <button onclick="tentukanUndertone()">Tentukan Undertone</button>
+            <div id="result" class="result"></div>
+        </div>
+    </section>
+
+    <section id="palet-warna" class="palette-section">
+        <h2>Palet Warna yang Cocok Sesuai Undertone</h2>
+        <p>Palet warna ini akan muncul berdasarkan undertone Anda yang ditentukan melalui kuis di atas.</p>
+
+        <div id="warm-palette" style="display: none;">
+            <h3>Warm Undertone (Hangat)</h3>
+            <p>Warna yang cocok: Peach, mustard, terracotta, dll. Cocok untuk kulit dengan nada kuning.</p>
+            <div class="color-palette">
+                <div class="color-box" style="background-color: #FFDAB9;">Peach (#FFDAB9)</div>
+                <div class="color-box" style="background-color: #FFDB58;">Mustard (#FFDB58)</div>
+                <div class="color-box" style="background-color: #CD853F;">Terracotta (#CD853F)</div>
+                <div class="color-box" style="background-color: #FFA500;">Orange (#FFA500)</div>
+                <div class="color-box" style="background-color: #DEB887;">Burlywood (#DEB887)</div>
+                <div class="color-box" style="background-color: #F4A460;">Sandy Brown (#F4A460)</div>
+                <div class="color-box" style="background-color: #D2691E;">Chocolate (#D2691E)</div>
+                <div class="color-box" style="background-color: #FF6347;">Tomato (#FF6347)</div>
+                <div class="color-box" style="background-color: #FFE4B5;">Moccasin (#FFE4B5)</div>
+                <div class="color-box" style="background-color: #FAF0E6;">Linen (#FAF0E6)</div>
+            </div>
+        </div>
+
+        <div id="cool-palette" style="display: none;">
+            <h3>Cool Undertone (Dingin)</h3>
+            <p>Warna yang cocok: Navy, emerald, pink, dll. Cocok untuk kulit dengan nada biru.</p>
+            <div class="color-palette">
+                <div class="color-box" style="background-color: #000080;">Navy (#000080)</div>
+                <div class="color-box" style="background-color: #008000;">Emerald (#008000)</div>
+                <div class="color-box" style="background-color: #FFC0CB;">Pink (#FFC0CB)</div>
+                <div class="color-box" style="background-color: #0000FF;">Blue (#0000FF)</div>
+                <div class="color-box" style="background-color: #800080;">Purple (#800080)</div>
+                <div class="color-box" style="background-color: #FF69B4;">Hot Pink (#FF69B4)</div>
+                <div class="color-box" style="background-color: #4682B4;">Steel Blue (#4682B4)</div>
+                <div class="color-box" style="background-color: #DC143C;">Crimson (#DC143C)</div>
+                <div class="color-box" style="background-color: #00CED1;">Dark Turquoise (#00CED1)</div>
+                <div class="color-box" style="background-color: #9932CC;">Dark Orchid (#9932CC)</div>
+            </div>
+        </div>
+
+        <div id="neutral-palette" style="display: none;">
+            <h3>Neutral Undertone (Netral)</h3>
+            <p>Warna yang cocok: Hampir semua warna, tapi fokus pada earthy tones. Cocok untuk kulit campuran.</p>
+            <div class="color-palette">
+                <div class="color-box" style="background-color: #808080;">Gray (#808080)</div>
+                <div class="color-box" style="background-color: #A0522D;">Sienna (#A0522D)</div>
+                <div class="color-box" style="background-color: #556B2F;">Dark Olive Green (#556B2F)</div>
+                <div class="color-box" style="background-color: #8B4513;">Saddle Brown (#8B4513)</div>
+                <div class="color-box" style="background-color: #696969;">Dim Gray (#696969)</div>
+                <div class="color-box" style="background-color: #B8860B;">Dark Goldenrod (#B8860B)</div>
+                <div class="color-box" style="background-color: #2F4F4F;">Dark Slate Gray (#2F4F4F)</div>
+                <div class="color-box" style="background-color: #DAA520;">Goldenrod (#DAA520)</div>
+                <div class="color-box" style="background-color: #708090;">Slate Gray (#708090)</div>
+                <div class="color-box" style="background-color: #F5DEB3;">Wheat (#F5DEB3)</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="solusi">
+        <h2>Solusi Baju dan Makeup yang Cocok</h2>
+
+        <h3>Warm Undertone</h3>
+        <p><strong>Baju:</strong> Pilih kain seperti katun atau linen dengan warna hangat seperti peach, mustard, atau terracotta. Hindari warna dingin seperti navy. Contoh: Blouse peach dengan celana mustard.</p>
+        <p><strong>Makeup:</strong> Foundation dengan undertone kuning (e.g., Fenty Beauty). Lipstick peach atau coral. Eyeshadow terracotta.</p>
+
+        <h3>Cool Undertone</h3>
+        <p><strong>Baju:</strong> Pilih kain seperti sutra atau chiffon dengan warna dingin seperti navy, emerald, atau pink. Hindari warna hangat seperti mustard. Contoh: Dress navy dengan aksesori pink.</p>
+        <p><strong>Makeup:</strong> Foundation dengan undertone biru (e.g., Maybelline). Lipstick berry atau pink. Eyeshadow emerald.</p>
+
+        <h3>Neutral Undertone</h3>
+        <p><strong>Baju:</strong> Fleksibel, pilih kain seperti denim atau wool dengan warna netral seperti gray atau olive. Campurkan warm dan cool. Contoh: Sweater gray dengan jeans olive.</p>
+        <p><strong>Makeup:</strong> Foundation netral (e.g., NARS). Lipstick nude atau berry. Eyeshadow taupe.</p>
+    </section>
+
+    <script>
+        function tentukanUndertone() {
+            const vena = document.getElementById('vena').value;
+            const perhiasan = document.getElementById('perhiasan').value;
+            let undertone = '';
+
+            if (vena === 'hijau' && perhiasan === 'emas') {
+                undertone = 'Warm';
+            } else if (vena === 'biru' && perhiasan === 'perak') {
+                undertone = 'Cool';
+            } else {
+                undertone = 'Neutral';
+            }
+
+            document.getElementById('result').innerText = `Undertone Anda kemungkinan: ${undertone}`;
+
+            // Tampilkan palet warna yang sesuai dan sembunyikan yang lain
+            document.getElementById('palet-warna').style.display = 'block';
+            document.getElementById('warm-palette').style.display = undertone === 'Warm' ? 'block' : 'none';
+            document.getElementById('cool-palette').style.display = undertone === 'Cool' ? 'block' : 'none';
+            document.getElementById('neutral-palette').style.display = undertone === 'Neutral' ? 'block' : 'none';
+        }
+    </script>
+</body>
+</html>
